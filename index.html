@@ -246,6 +246,53 @@ h2{font-size:clamp(25px,3.6vw,40px);font-weight:900;letter-spacing:-.6px;line-he
 }
 .final h2{margin-bottom:14px}
 .final p{color:var(--txt2);max-width:560px;margin:0 auto 30px;font-size:15.5px}
+
+/* ---------------------------- خطط الأسعار ---------------------------- */
+.plans{
+  display:grid;grid-template-columns:1fr;gap:12px;
+  max-width:760px;margin:0 auto 30px;text-align:start;
+}
+.plan{
+  display:flex;align-items:center;gap:16px;
+  padding:17px 22px;border-radius:16px;
+  border:1px solid var(--line2);
+  background:linear-gradient(120deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
+  transition:transform .25s,border-color .25s,box-shadow .25s;
+}
+.plan:hover{transform:translateY(-2px);border-color:rgba(255,176,32,.45);box-shadow:0 14px 36px rgba(0,0,0,.42)}
+.plan .pic{
+  width:42px;height:42px;border-radius:12px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(140deg,rgba(255,176,32,.2),rgba(168,85,247,.2));
+  border:1px solid rgba(255,176,32,.3);
+}
+.plan .pic svg{width:21px;height:21px;stroke:var(--a1);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.plan .tx{flex:1;min-width:0}
+.plan .tx b{display:block;font-size:15.5px;font-weight:800;line-height:1.5;margin-bottom:2px}
+.plan .tx span{font-size:13px;color:var(--dim);line-height:1.6}
+.plan .pr{
+  flex:none;text-align:center;line-height:1.15;
+  padding-inline-start:16px;border-inline-start:1px solid var(--line);
+  min-width:124px;
+}
+.plan .pr b{display:block;font-size:23px;font-weight:900;letter-spacing:-.5px}
+.plan .pr i{font-style:normal;font-size:11.5px;color:var(--dim);font-weight:700}
+.plan.free{border-color:rgba(55,214,122,.34);background:linear-gradient(120deg,rgba(55,214,122,.1),rgba(255,255,255,.012))}
+.plan.free .pic{background:rgba(55,214,122,.14);border-color:rgba(55,214,122,.36)}
+.plan.free .pic svg{stroke:#37d67a}
+.plan.free .pr b{color:#37d67a;font-size:19px}
+.plan.hot{border-color:rgba(255,176,32,.42);background:linear-gradient(120deg,rgba(255,176,32,.11),rgba(255,255,255,.012))}
+.plan .pr b .cur{font-size:14px;font-weight:800;opacity:.8;margin-inline-end:2px}
+@media(max-width:560px){
+  .plan{flex-wrap:wrap;gap:12px;padding:16px 17px}
+  .plan .pr{
+    width:100%;text-align:start;padding:0;border:0;
+    border-top:1px solid var(--line);padding-top:10px;
+    min-width:0;
+    display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;
+  }
+  .plan .pr b{font-size:22px}
+}
+.plans-note{font-size:12.5px;color:var(--dim);text-align:center;margin:-14px auto 26px;max-width:600px}
 .final .cta-row{margin-bottom:0}
 .final .cta-row-wa{margin-top:14px}
 
@@ -436,6 +483,36 @@ footer .soc svg{width:18px;height:18px;fill:var(--txt2)}
     <div class="final rv">
       <h2><span data-i18n="dlH1">جاهز </span><span class="grad" data-i18n="dlH2">تبدأ؟</span></h2>
       <p data-i18n="dlP">نزّل فوده ستوديو دلوقتي، وجهّز أول فيديو النهاردة.</p>
+
+      <div class="plans">
+        <div class="plan free rv">
+          <div class="pic"><svg viewBox="0 0 24 24"><path d="M12 3v13"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg></div>
+          <div class="tx">
+            <b data-i18n="pl1t">البرنامج كامل بكل أدواته</b>
+            <span data-i18n="pl1s">جرّبه كل حاجة — مفيش أداة مقفولة</span>
+          </div>
+          <div class="pr"><b data-i18n="pl1p">فترة تجريبية</b><i data-i18n="pl1i">مجانًا</i></div>
+        </div>
+
+        <div class="plan hot rv">
+          <div class="pic"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div>
+          <div class="tx">
+            <b data-i18n="pl2t">اشتراك داخل مصر — البرنامج كامل بكل أدواته</b>
+            <span data-i18n="pl2s">كل الأدوات مفتوحة، من غير أي حد</span>
+          </div>
+          <div class="pr"><b><span class="cur" data-cur="pl2cur">ج.م</span>125</b><i data-i18n="pl2i">الشهر — بس</i></div>
+        </div>
+
+        <div class="plan hot rv">
+          <div class="pic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 3 2.6 15 0 18M12 3c-2.6 3-2.6 15 0 18"/></svg></div>
+          <div class="tx">
+            <b data-i18n="pl3t">اشتراك خارج مصر — البرنامج كامل بكل أدواته</b>
+            <span data-i18n="pl3s">كل الأدوات مفتوحة، من غير أي حد</span>
+          </div>
+          <div class="pr"><b><span class="cur" data-cur="pl3cur">$</span>5</b><i data-i18n="pl3i">الشهر — بس</i></div>
+        </div>
+      </div>
+      <p class="plans-note" data-i18n="plNote">السعر واحد مهما استخدمت — كل الأدوات جوه الاشتراك.</p>
       <div class="cta-row">
         <a class="btn btn-main" href="#download" data-dl="1">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
@@ -586,6 +663,22 @@ const EN = {
   dl2  : 'Download 2',
   waChat : 'Chat on WhatsApp',
 
+  pl1t : 'The full program with every tool',
+  pl1s : 'Try everything — no tool is locked',
+  pl1p : 'Free trial',
+  pl1i : 'no charge',
+  pl2t : 'Subscription inside Egypt — full program, every tool',
+  pl2s : 'All tools unlocked, no limits',
+  pl2i : 'per month — only',
+  pl3t : 'Subscription outside Egypt — full program, every tool',
+  pl3s : 'All tools unlocked, no limits',
+  pl3i : 'per month — only',
+  plNote : 'One price, however much you use it — every tool is included.',
+  pl2cur : 'EGP ',
+  pl2unit : 'per month',
+  pl3cur : '$',
+  pl3unit : 'per month',
+
   rights  : '· All rights reserved',
   fbTitle : 'Facebook',
   waTitle : 'WhatsApp',
@@ -606,6 +699,7 @@ function waLink() {
 document.querySelectorAll('[data-i18n]').forEach((el) => { el.dataset.ar = el.textContent; });
 document.querySelectorAll('[data-i18n-alt]').forEach((el) => { el.dataset.arAlt = el.alt || ''; });
 document.querySelectorAll('[data-i18n-title]').forEach((el) => { el.dataset.arTitle = el.title || ''; });
+document.querySelectorAll('[data-cur]').forEach((el) => { el.dataset.arCur = el.textContent; });
 
 const langBtn = document.getElementById('langBtn');
 const langTxt = document.getElementById('langTxt');
@@ -635,6 +729,13 @@ function applyLang(lang) {
   document.getElementById('badgeTxt').textContent = en
     ? 'Version ' + CFG.version + ' · Windows 10 / 11'
     : 'الإصدار ' + CFG.version + ' · ويندوز 10 / 11';
+
+  /* العملة: «ج.م» بالعربي و«EGP» بالإنجليزي — لازم تتغيّر مع اللغة
+     وإلا الصفحة الإنجليزية تفضل بتعرض جنيه مصري بخط عربي. */
+  document.querySelectorAll('[data-cur]').forEach((el) => {
+    const k = el.getAttribute('data-cur');
+    el.textContent = (en && EN[k]) || el.dataset.arCur;
+  });
 
   document.title = en ? EN.pageTitle : AR_TITLE;
   if (metaDesc) metaDesc.setAttribute('content', en ? EN.pageDesc : AR_DESC);
